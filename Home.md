@@ -7,5 +7,5 @@ Main documentation for otto can be found at [otto.zenly.xyz](https://otto.zenly.
 ## Tasmota Integration
 
 * [Using Tasmota Devices](tasmota)
-* [Sonoff Pow R2](powr2)
+* [Sonoff Pow R2](pow2)
 
