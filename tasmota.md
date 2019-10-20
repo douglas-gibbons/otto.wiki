@@ -16,8 +16,7 @@ Once you have a Tasmota device up and running on your WiFI network it can be con
 1. Click "save" and let the device restart
 1. ʘttʘ uses retained messages, so click on "Console", type in `PowerRetain 1` then press Enter to enable retained messages
 
-
-![screenshot](/assets/docs/images/tasmota-screenshot.png)
+![screenshot](https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-screenshot.png)
 
 Your device should now be sending and receiving messages to and from your MQTT broker. Now you need to create a configuration message on your MQTT broker to tell ʘttʘ all about your device.
 
@@ -42,7 +41,7 @@ __Retain__ should set to true
 
 Once ʘttʘ is configured to connect to your message broker, you can use the "Publish" panel to add the retained message:
 
-![screenshot](https://github.com/douglas-gibbons/otto/tree/master/wiki/images/tasmota-otto-config.png)
+![screenshot](https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-otto-config.png)
 
 _For details of the MQTT message flow for Tasmota devices, see the [Sonoff-Tasmota Wiki](https://github.com/arendst/Sonoff-Tasmota/wiki/MQTT-Overview)_
 
@@ -50,6 +49,6 @@ _For details of the MQTT message flow for Tasmota devices, see the [Sonoff-Tasmo
 
 Refresh the ʘttʘ control panel and you should now see the device show up in ʘttʘ's "Contol" panel, all ready to use.
 
-![screenshot](https://github.com/douglas-gibbons/otto/tree/master/wiki/images/tasmota-otto-switch.png)
+![screenshot](https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-otto-switch.png)
 
 You can also configure ʘttʘ to take sensor readings from Tasmota devices. See [this example](pow2).
