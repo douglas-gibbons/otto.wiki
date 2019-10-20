@@ -11,7 +11,7 @@ The Sonoff Pow R2 not only acts as a power switch, but can also monitor power co
 * There is usually no need to install ʘttʘ itself, as it is freely available at [otto.zenly.xyz](https://otto.zenly.xyz/).
 
 <img src="https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/sonoff-pow2.jpg" width="200" />
-
+           
 ### Setting Up The Device
 
 #### MQTT
@@ -115,4 +115,4 @@ Total power usate so far today:
 
 If all goes to plan, you should now be able to visit the [control](https://otto.zenly.xyz/control) page of ʘttʘ, and be able to turn on and off your charger, as well as view energy readings:
 
-![control screen]https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-pow2.png)
+![control screen](https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-pow2.png)
