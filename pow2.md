@@ -43,7 +43,7 @@ TIMESTD 0,1,11,1,2,-480
 
 The Sonoff Pow R2 should now be publishing messages to your MQTT broker.
 
-### Setting ʘttʘ
+### Setting Up Otto
 
 #### MQTT Broker Configuration
 
@@ -68,6 +68,7 @@ For example, these are the configuration I would use:
 * Command Topic: cmnd/charger/POWER
 * State Topic: stat/charger/POWER
 
+[[/images/pow2-edit.png|Create device]]
 
 ### Current sensor
 
