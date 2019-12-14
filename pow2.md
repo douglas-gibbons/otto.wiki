@@ -98,4 +98,4 @@ This is why it is important to set the clock to the correct timezone):
 If all goes to plan, you should now be able to visit the [control](https://otto.zenly.xyz/control) page of Otto, and be able to turn on and off your charger, as well as view energy readings.
 
 
-![control screen](https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-pow2.png)
+![control screen](/images/pow2.png)
