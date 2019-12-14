@@ -41,7 +41,9 @@ TIMEDST 0,2,3,1,2,-420
 TIMESTD 0,1,11,1,2,-480
 ```
 
-The Sonoff Pow R2 should now be publishing messages to your MQTT broker.
+The Sonoff Pow R2 should now be publishing messages to your MQTT broker.  You'll need to know the topics of these message for configuring Otto. These can be seen from the console output:
+
+[[/images/pow2-console.png|Pow2 console]]
 
 ### Setting Up Otto
 
@@ -49,7 +51,7 @@ The Sonoff Pow R2 should now be publishing messages to your MQTT broker.
 
 First configure Otto to access your MQTT broker. Enter your settings on the [configuration page](https://otto.zenly.xyz/identity). The settings will be saved in your browser's local storage.
 
-The "Discovery Prefix" box is the first part of the configuration message topic that you'll use. It's what ʘttʘ uses to find it's configuration messages.  In this case; we're set it to "Otto".
+The "Discovery Prefix" box is the first part of the configuration message topic that you'll use. It's what Otto uses to find it's configuration messages.  In this case; we're set it to "Otto".
 
 Press "Connect" and make sure that you can connect to your MQTT broker.
 
