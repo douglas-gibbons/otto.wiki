@@ -1,14 +1,14 @@
-The Sonoff Pow R2 not only acts as a power switch, but can also monitor power consumption. This is an example of how to set it up with ʘttʘ, to monitoring power consumption for a car charging point.
+The Sonoff Pow R2 not only acts as a power switch, but can also monitor power consumption. This is an example of how to set it up with Otto, to monitoring power consumption for a car charging point.
 
 <img src="https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/car-charge.jpg" width="200" />
 
 #### Prerequisites
 
-* ʘttʘ controls devices using MQTT over websockets, so you'll need an [MQTT broker with secure websockets enabled](http://www.steves-internet-guide.com/mqtt-websockets/).
+* Otto controls devices using MQTT over websockets, so you'll need an [MQTT broker with websockets enabled](http://www.steves-internet-guide.com/mqtt-websockets/).
 * The Sonoff Pow R2, should be correctly wired in between the mains power and the charger unit
 * The device should be flashed with [Tasmota](https://github.com/arendst/Sonoff-Tasmota/wiki/Flashing) firmware
 * [Wi-Fi access](https://github.com/arendst/Sonoff-Tasmota/wiki/Initial-Configuration#configure-wi-fi) should be configured
-* There is usually no need to install ʘttʘ itself, as it is freely available at [otto.zenly.xyz](https://otto.zenly.xyz/).
+* There is usually no need to install Otto, as it is freely available at [otto.zenly.xyz](https://otto.zenly.xyz/).
 
 <img src="https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/sonoff-pow2.jpg" width="200" />
            
@@ -47,72 +47,55 @@ The Sonoff Pow R2 should now be publishing messages to your MQTT broker.
 
 #### MQTT Broker Configuration
 
-First configure ʘttʘ to access your MQTT broker. Enter your settings on the [configuration page](https://otto.zenly.xyz/identity). The settings will be saved in your browser's local storage.
+First configure Otto to access your MQTT broker. Enter your settings on the [configuration page](https://otto.zenly.xyz/identity). The settings will be saved in your browser's local storage.
 
-The "Discovery Prefix" box is the first part of the configuration message topic that you'll use. It's what ʘttʘ uses to find it's configuration messages.  In this case; we're set it to "ʘttʘ".
+The "Discovery Prefix" box is the first part of the configuration message topic that you'll use. It's what ʘttʘ uses to find it's configuration messages.  In this case; we're set it to "Otto".
 
 Press "Connect" and make sure that you can connect to your MQTT broker.
 
 #### Device Configuration Messages
 
-Now that you're connected to your broker, publish some messages to let ʘttʘ discover your device. The [publish screen](https://otto.zenly.xyz/publish) in ʘttʘ can be used for this.
+Now that you're connected to your broker, publish some messages to let Otto discover your device. The [publish screen](https://otto.zenly.xyz/publish) in Otto can be used for this.
 
-Publish the following messages making sure that you __enable "retain"__ to store the messages.
+Press the "New Device" button on the [devices](https://otto.zenly.xyz/devices) page and configure topics for sensor readings and switches.
 
-This message tells ʘttʘ that you have a switch, that can be controlled by the topic "cmnd/charger/POWER". Note, that your state and command topics in the configuration will be different if you did not name your device "charger". You can see messages published in the console window of your device to check.
+For example, these are the configuration I would use:
 
-* Topic: `otto/switch/charger/config`
-* Payload:
+### The power switch
 
-```
-{  
-  "name": "car charger",
-  "state_topic": "stat/charger/POWER",
-  "command_topic": "cmnd/charger/POWER"
-}
-```
+* Name: car charger
+* Device type: switch
+* Command Topic: cmnd/charger/POWER
+* State Topic: stat/charger/POWER
 
-The following three messages should also be published to tell ʘttʘ that the device is also a sensor with several readings that we're interested in:
 
-The current:
+### Current sensor
 
-* Topic: `otto/sensor/charger_current/config`
-* Payload:
-```
-{
-  "name": "Charger current",
-  "state_topic": "tele/charger/SENSOR",
-  "unit_of_measurement": "A",
-  "json_path": "ENERGY.Current"
-}
-```
+* Name: Charger current
+* Device Type: sensor
+* State Topic: tele/charger/POWER
+* State Json Path: ENERGY.Current
+* Unit of Measurement: A
 
-Total power usage from yesterday (this is why it is important to set the clock to the correct timezone):
+### Total power usage from yesterday
 
-* Topic: `otto/sensor/charger_yesterday/config`
-* Payload:
-```
-{
-  "name": "Charger energy usage yesterday",
-  "state_topic": "tele/charger/SENSOR",
-  "unit_of_measurement": "kWh",
-  "json_path": "ENERGY.Yesterday"
-}
-```
+This is why it is important to set the clock to the correct timezone):
 
-Total power usate so far today:
+* Name: Charger energy usage yesterday
+* Device Type: sensor
+* State Topic: tele/charger/SENSOR
+* State Json Path: ENERGY.Yesterday
+* Unit of Measurement: kWh
 
-* Topic: `otto/sensor/charger_today/config`
-* Payload:
-```
-{
-  "name": "Charger energy usage today",
-  "state_topic": "tele/charger/SENSOR",
-  "unit_of_measurement": "kWh",
-  "json_path": "ENERGY.Today"
-}
-```
+### Total power so far today:
 
-If all goes to plan, you should now be able to visit the [control](https://otto.zenly.xyz/control) page of ʘttʘ, and be able to turn on and off your charger, as well as view energy readings:
+* Name: Charger energy usage today
+* Device Type: sensor
+* State Topic: tele/charger/SENSOR
+* State Json Path: ENERGY.Today
+* Unit of Measurement: kWh
+
+If all goes to plan, you should now be able to visit the [control](https://otto.zenly.xyz/control) page of Otto, and be able to turn on and off your charger, as well as view energy readings.
+
 
 ![control screen](https://raw.githubusercontent.com/douglas-gibbons/otto/master/wiki/images/tasmota-pow2.png)
