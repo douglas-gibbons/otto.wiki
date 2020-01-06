@@ -4,6 +4,9 @@ Main documentation for otto can be found at [otto.zenly.xyz](https://otto.zenly.
 
 * [Using shiftr.io](shiftr)
 * [Using a raspberry pi](raspberrypi)
+* [MQTT Device Communication Specification](MQTT-Device-Communication-Specification)
+
+
 ## Tasmota Integration
 
 * [Using Tasmota Devices](tasmota)
