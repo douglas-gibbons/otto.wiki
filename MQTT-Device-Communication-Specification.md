@@ -90,10 +90,10 @@ Refer to [topic wildcards](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5
 Message payloads for discovery messages are json format, with the following fields:
 
 * `name`: Human readable identifier
-* `command_topic` (optional): The MQTT topic that the device subscribes to, for it to read commands
-* `state_topic`: The MQTT topic that the device or sensor publishes state to
-* `unit_of_measurement` (optional): Human readable format for the units of the state.
-* `json_path` (optional): Json path to the state value in the state topic. Without this field, the state_topic is assumed to have a raw state as its message.
+* `command_topic` or `cmd_t` (optional): The MQTT topic that the device subscribes to, for it to read commands
+* `state_topic` or `stat_t`: The MQTT topic that the device or sensor publishes state to
+* `unit_of_measurement` or `unit_of_meas` (optional): Human readable format for the units of the state.
+* `json_path` or `val_tpl` (optional): Json path to the state value in the state topic. Without this field, the state_topic is assumed to have a raw state as its message.
 
 Example device discovery payload for a device:
 
