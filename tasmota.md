@@ -24,8 +24,6 @@ Your device should now be sending and receiving messages to and from your MQTT b
 
 Otto populates its control panel by reading retained configuration messages from your MQTT broker.
 
-First, configure your MQTT connection in the [configuration panel](https://otto.zenly.xyz/identity), then go to the [devices](https://otto.zenly.xyz/devices) screen and click the button to add a device, filling in the MQTT topics for the Tasmota device.
-
-The "command topic" is generally of the form; `cmnd/DEVICE_NAME/POWER`, and the "state topic" would look like; `stat/DEVICE_NAME/POWER`. Where DEVICE_NAME is the name of the tasmota device. If you're unsure, check the console logs of the device.
+Tasmota devices can automatically send these configuration messages. Simply run `SetOption19 1` in the Tasmota console.
 
 You can also configure Otto to take sensor readings from Tasmota devices. See [this example](pow2).
