@@ -26,4 +26,4 @@ Otto populates its control panel by reading retained configuration messages from
 
 Tasmota devices can automatically send these configuration messages. Simply run `SetOption19 1` in the Tasmota console.
 
-You can also configure Otto to take sensor readings from Tasmota devices. See [this example](pow2).
+Note that you'll have to use "homeassistant" as the discovery prefix in otto, as this is where Tasmota devices publish their discovery messages.
