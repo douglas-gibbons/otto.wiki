@@ -25,5 +25,6 @@ Your device should now be sending and receiving messages to and from your MQTT b
 Otto populates its control panel by reading retained configuration messages from your MQTT broker.
 
 Tasmota devices can automatically send these configuration messages. Simply run `SetOption19 1` in the Tasmota console.
+You may also want to change the name of the device; for example typing `FriendlyName sprinkler` in the Tasmota console changes the name of the device to "sprinkler".
 
 Note that you'll have to use "homeassistant" as the discovery prefix in otto, as this is where Tasmota devices publish their discovery messages.
